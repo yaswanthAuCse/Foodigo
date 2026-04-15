@@ -13,17 +13,16 @@ const useRestaurantMenu = (resid) => {
     try {
       const data = await fetch(MENU_URL + resid);
       const json = await data.json();
-      console.log(json);
+     // console.log(json);
 
       const restaurant_info = json.data?.cards?.find((c) => c.card?.card?.info)
         ?.card?.card?.info;
 
-      const itemcards = json.data?.cards
-        ?.find((c) => c.groupedCard)
-        ?.groupedCard?.cardGroupMap?.REGULAR?.cards?.find(
-          (c) => c.card?.card?.itemCards,
-        )?.card?.card?.itemCards;
+      const itemcards = json.data?.cards?.find((c) => c.groupedCard)
+        ?.groupedCard?.cardGroupMap?.REGULAR?.cards;
 
+     // console.log(itemcards);
+     
       setRestaurant_data(restaurant_info);
       setitems(itemcards || []);
     } catch (err) {

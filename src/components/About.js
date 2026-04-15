@@ -1,5 +1,4 @@
 import React from "react";
-import Userclass1 from "./Userclass1";
 import UserClass from "./UserClass";
 class About extends React.Component {
   constructor(props) {
@@ -15,7 +14,6 @@ class About extends React.Component {
       <div>
         <h1>About us</h1>
         <UserClass name="Yaswanth" location="sklm" />
-        <Userclass1 />
       </div>
     );
   }
